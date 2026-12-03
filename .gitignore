@@ -1,0 +1,9 @@
+# Binarios y temporales de Go
+backend/bin/
+backend/tmp/
+coverage.out
+
+# Variables de entorno (nunca se suben)
+.env
+.env.*
+!.env.example
