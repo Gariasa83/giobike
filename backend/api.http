@@ -42,6 +42,15 @@ Content-Type: application/json
   "description": "Precio rebajado."
 }
 
+### Actualizar con datos inválidos → 400
+PUT {{baseUrl}}/motos/{{crear.response.body.$.data.id}}
+Content-Type: application/json
+
+{
+  "brand": "KTM", "model": "390 Duke", "category": "Naked",
+  "displacement": 10, "cylinders": 1, "year": 2023
+}
+
 ### Borrar la moto creada
 DELETE {{baseUrl}}/motos/{{crear.response.body.$.data.id}}
 
@@ -96,3 +105,15 @@ Content-Type: application/json
   "displacement": 373, "cylinders": 1, "year": 2023,
   "imageUrl": "esto-no-es-una-url"
 }
+
+### Validación: objeto vacío → 400 con todos los obligatorios
+POST {{baseUrl}}/motos
+Content-Type: application/json
+
+{}
+
+### JSON mal formado (cortado a propósito) → 400
+POST {{baseUrl}}/motos
+Content-Type: application/json
+
+{"brand":
