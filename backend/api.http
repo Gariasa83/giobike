@@ -1,0 +1,119 @@
+@baseUrl = http://localhost:8080/api/v1
+
+### Salud del servicio
+GET http://localhost:8080/health
+
+### Listar motos
+GET {{baseUrl}}/motos
+
+### Crear una moto válida
+# @name crear
+POST {{baseUrl}}/motos
+Content-Type: application/json
+
+{
+  "brand": "KTM",
+  "model": "390 Duke",
+  "category": "Naked",
+  "displacement": 373,
+  "cylinders": 1,
+  "year": 2023,
+  "powerHp": 43.5,
+  "priceUsd": 5899,
+  "description": "Naked monocilíndrica ligera, ideal para ciudad."
+}
+
+### Obtener la moto creada
+GET {{baseUrl}}/motos/{{crear.response.body.$.data.id}}
+
+### Actualizar la moto creada
+PUT {{baseUrl}}/motos/{{crear.response.body.$.data.id}}
+Content-Type: application/json
+
+{
+  "brand": "KTM",
+  "model": "390 Duke",
+  "category": "Naked",
+  "displacement": 373,
+  "cylinders": 1,
+  "year": 2023,
+  "powerHp": 43.5,
+  "priceUsd": 5499,
+  "description": "Precio rebajado."
+}
+
+### Actualizar con datos inválidos → 400
+PUT {{baseUrl}}/motos/{{crear.response.body.$.data.id}}
+Content-Type: application/json
+
+{
+  "brand": "KTM", "model": "390 Duke", "category": "Naked",
+  "displacement": 10, "cylinders": 1, "year": 2023
+}
+
+### Borrar la moto creada
+DELETE {{baseUrl}}/motos/{{crear.response.body.$.data.id}}
+
+### Borrarla otra vez: 404
+DELETE {{baseUrl}}/motos/{{crear.response.body.$.data.id}}
+
+### ID que no existe: 404
+GET {{baseUrl}}/motos/no-existe
+
+### Validación: sin marca → 400
+POST {{baseUrl}}/motos
+Content-Type: application/json
+
+{
+  "model": "390 Duke", "category": "Naked",
+  "displacement": 373, "cylinders": 1, "year": 2023
+}
+
+### Validación: cilindrada fuera de rango → 400
+POST {{baseUrl}}/motos
+Content-Type: application/json
+
+{
+  "brand": "KTM", "model": "390 Duke", "category": "Naked",
+  "displacement": 10, "cylinders": 1, "year": 2023
+}
+
+### Validación: categoría no permitida → 400
+POST {{baseUrl}}/motos
+Content-Type: application/json
+
+{
+  "brand": "KTM", "model": "390 Duke", "category": "Scooter",
+  "displacement": 373, "cylinders": 1, "year": 2023
+}
+
+### Validación: número enviado como texto → 400
+POST {{baseUrl}}/motos
+Content-Type: application/json
+
+{
+  "brand": "KTM", "model": "390 Duke", "category": "Naked",
+  "displacement": "373", "cylinders": 1, "year": 2023
+}
+
+### Validación: URL de imagen inválida → 400
+POST {{baseUrl}}/motos
+Content-Type: application/json
+
+{
+  "brand": "KTM", "model": "390 Duke", "category": "Naked",
+  "displacement": 373, "cylinders": 1, "year": 2023,
+  "imageUrl": "esto-no-es-una-url"
+}
+
+### Validación: objeto vacío → 400 con todos los obligatorios
+POST {{baseUrl}}/motos
+Content-Type: application/json
+
+{}
+
+### JSON mal formado (cortado a propósito) → 400
+POST {{baseUrl}}/motos
+Content-Type: application/json
+
+{"brand":
